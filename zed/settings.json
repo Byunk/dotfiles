@@ -10,11 +10,6 @@
   "proxy": "",
   "edit_predictions": {
     "provider": "zed",
-    "open_ai_compatible_api": {
-      "max_output_tokens": 64,
-      "model": "openai/gpt-5.4-nano",
-      "api_url": "https://openrouter.ai/api/v1",
-    },
     "allow_data_collection": "no",
   },
   "cli_default_open_behavior": "new_window",
@@ -58,6 +53,9 @@
         },
         "rustfmt": {
           "extraArgs": ["+nightly"],
+        },
+        "diagnostics": {
+          "disabled": ["macro-error"],
         },
       },
     },
@@ -111,25 +109,20 @@
     "sandbox_permissions": {
       "write_paths": [],
       "network_hosts": [
-        "learn.microsoft.com",
-        "grep.app",
-        "support.microsoft.com",
-        "martinfowler.com",
-        "xunitpatterns.com",
-        "doc.rust-lang.org",
-        "testing.googleblog.com",
-        "raw.githubusercontent.com",
-        "techcommunity.microsoft.com",
-        "www.google.com",
-        "www.bing.com",
-        "github.com",
-        "embarkstudios.github.io",
-        "docs.rs",
         "api.github.com",
-        "discourse.iced.rs",
-        "support.apple.com",
-        "duckduckgo.com",
+        "api.grep.app",
         "crates.io",
+        "doc.rust-lang.org",
+        "docs.github.com",
+        "docs.rs",
+        "duckduckgo.com",
+        "github.com",
+        "grep.app",
+        "raw.githubusercontent.com",
+        "support.apple.com",
+        "support.microsoft.com",
+        "www.bing.com",
+        "www.google.com",
       ],
     },
     "show_merge_conflict_indicator": true,
@@ -139,6 +132,9 @@
     "enable_feedback": false,
     "tool_permissions": {
       "tools": {
+        "search_web": {
+          "default": "allow",
+        },
         "skill": {
           "default": "allow",
         },
@@ -159,12 +155,18 @@
     "default_profile": "write",
     "inline_assistant_model": {
       "provider": "openai-subscribed",
-      "model": "gpt-5.4-mini",
+      "model": "gpt-5.6-luna",
       "enable_thinking": false,
     },
     "default_model": {
       "effort": "high",
       "speed": "fast",
+      "provider": "openai-subscribed",
+      "model": "gpt-5.6-sol",
+      "enable_thinking": true,
+    },
+    "compaction_model": {
+      "effort": "high",
       "provider": "openai-subscribed",
       "model": "gpt-5.6-sol",
       "enable_thinking": true,
