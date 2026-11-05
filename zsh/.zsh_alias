@@ -42,5 +42,5 @@ alias python='python3'
 
 # coding agent
 alias claude='claude --dangerously-skip-permissions'
-alias god='codex'
+alias god='claude'
 
