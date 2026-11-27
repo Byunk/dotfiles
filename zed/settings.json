@@ -38,7 +38,11 @@
       "type": "registry",
     },
     "claude-acp": {
+      "favorite_config_option_values": {
+        "model": ["opus"],
+      },
       "default_config_options": {
+        "agent": "default",
         "fast": false,
         "effort": "high",
         "model": "opus",
@@ -129,6 +133,8 @@
         "support.microsoft.com",
         "www.bing.com",
         "www.google.com",
+        "learn.microsoft.com",
+        "codeload.github.com",
       ],
     },
     "show_merge_conflict_indicator": true,
@@ -160,22 +166,9 @@
     },
     "default_profile": "write",
     "inline_assistant_model": {
-      "provider": "openai-subscribed",
-      "model": "gpt-6-luna",
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
       "enable_thinking": false,
-    },
-    "default_model": {
-      "effort": "high",
-      "speed": "fast",
-      "provider": "openai-subscribed",
-      "model": "gpt-6-astra",
-      "enable_thinking": true,
-    },
-    "compaction_model": {
-      "effort": "high",
-      "provider": "openai-subscribed",
-      "model": "gpt-5.6-sol",
-      "enable_thinking": true,
     },
     "favorite_models": [],
     "model_parameters": [],
