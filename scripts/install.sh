@@ -142,6 +142,7 @@ install "$ROOT_DIR/mmf/config.plist" "$HOME/Library/Application Support/com.nueb
 install "$ROOT_DIR/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 install "$ROOT_DIR/agents/skills" "$AGENTS_DIR/skills"
 install "$ROOT_DIR/agents/AGENTS.md" "$CLAUDE_DIR/CLAUDE.md"
+install "$ROOT_DIR/claude/settings.json" "$CLAUDE_DIR/settings.json"
 for skill in "$ROOT_DIR/agents/skills"/*; do
   if [[ -d "$skill" ]]; then
     install "$skill" "$CLAUDE_DIR/skills/$(basename "$skill")"
