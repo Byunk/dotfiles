@@ -10,6 +10,7 @@ ROOT_DIR=$(dirname "$CURR_DIR")
 CONFIG_DIR="$HOME/.config"
 BACKUP_DIR="$HOME/.backup"
 AGENTS_DIR="$HOME/.agents"
+CLAUDE_DIR="$HOME/.claude"
 PI_AGENT_DIR="$HOME/.pi/agent"
 ZED_CONFIG_DIR="$CONFIG_DIR/zed"
 
@@ -17,6 +18,7 @@ mkdir -p "$CONFIG_DIR"
 mkdir -p "$BACKUP_DIR"
 mkdir -p "$HOME/.codex"
 mkdir -p "$AGENTS_DIR"
+mkdir -p "$CLAUDE_DIR/skills"
 mkdir -p "$PI_AGENT_DIR"
 mkdir -p "$ZED_CONFIG_DIR"
 
@@ -139,6 +141,12 @@ install "$ROOT_DIR/zshenv" "$HOME/.zshenv"
 install "$ROOT_DIR/mmf/config.plist" "$HOME/Library/Application Support/com.nuebling.mac-mouse-fix/config.plist"
 install "$ROOT_DIR/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 install "$ROOT_DIR/agents/skills" "$AGENTS_DIR/skills"
+install "$ROOT_DIR/agents/AGENTS.md" "$CLAUDE_DIR/CLAUDE.md"
+for skill in "$ROOT_DIR/agents/skills"/*; do
+  if [[ -d "$skill" ]]; then
+    install "$skill" "$CLAUDE_DIR/skills/$(basename "$skill")"
+  fi
+done
 install "$ROOT_DIR/pi/AGENTS.md" "$PI_AGENT_DIR/AGENTS.md"
 install "$ROOT_DIR/pi/settings.json" "$PI_AGENT_DIR/settings.json"
 install "$ROOT_DIR/agents/AGENTS.md" "$ZED_CONFIG_DIR/AGENTS.md"
