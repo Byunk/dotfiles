@@ -199,6 +199,11 @@
   },
   "show_whitespaces": "all",
   "soft_wrap": "editor_width",
+  "languages": {
+    "Markdown": {
+      "soft_wrap": "bounded",
+    },
+  },
   "hard_tabs": false,
   "tab_size": 2,
   "vim_mode": true,
