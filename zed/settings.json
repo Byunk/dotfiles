@@ -170,6 +170,11 @@
       "model": "deepseek/deepseek-v4.1-flash-1017",
       "enable_thinking": false,
     },
+    "commit_message_model": {
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "enable_thinking": false,
+    },
     "favorite_models": [],
     "model_parameters": [],
   },
