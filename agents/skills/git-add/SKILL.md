@@ -5,8 +5,22 @@ description: Stage the changes for a file or task the user names, so the staged 
 
 # Selective Git Add
 
-1. Inspect unstaged, staged, and untracked changes before staging.
-2. Stage the requested changes plus everything they depend on (imports, untracked files, types, call sites, build wiring, tests), so that `HEAD` + index compiles on its own. Leave unrelated changes unstaged. If a dependency would pull in an unrelated feature, ask first.
-3. For files with mixed changes, stage only the relevant hunks via `git apply --cached`. Keep existing staged changes and the working tree intact.
-4. If practical, build or type-check the index alone (e.g. `git checkout-index -a --prefix=<tmpdir>/`). Report whether you verified it.
-5. Summarize what was staged and left out, then suggest a commit message in the repo's style. Do not commit.
+Keep tool output small: do not print full diffs, patches, or build logs.
+
+1. Run `git status --short` and `git diff --stat`. Read hunks only for files
+   that mix related and unrelated changes.
+2. Stage the requested changes plus what they depend on (imports, untracked
+   files, call sites, build wiring, lock entries), so `HEAD` + index builds
+   alone. Stage whole files with `git add`. If a dependency pulls in an
+   unrelated feature, ask first.
+3. For mixed files, write the patch to the scratchpad, filter it there, and
+   apply it with `git apply --cached --recount`. Keep the existing index and
+   working tree intact.
+4. Verify the index: remove `<scratchpad>/index/`, run
+   `git checkout-index -a --prefix=<scratchpad>/index/`, then run the
+   project's fastest type-check on the affected packages only (e.g.
+   `cargo check -p <crates> --quiet` with one shared `CARGO_TARGET_DIR` for
+   the session). Show only error lines. Run lints or tests only if asked.
+   Report whether you verified.
+5. Summarize staged and left-out changes in a few lines, and suggest a commit
+   message based on the request and `git diff --cached --stat`. Do not commit.
