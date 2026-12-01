@@ -11,7 +11,6 @@ CONFIG_DIR="$HOME/.config"
 BACKUP_DIR="$HOME/.backup"
 AGENTS_DIR="$HOME/.agents"
 CLAUDE_DIR="$HOME/.claude"
-PI_AGENT_DIR="$HOME/.pi/agent"
 ZED_CONFIG_DIR="$CONFIG_DIR/zed"
 
 mkdir -p "$CONFIG_DIR"
@@ -19,10 +18,7 @@ mkdir -p "$BACKUP_DIR"
 mkdir -p "$HOME/.codex"
 mkdir -p "$AGENTS_DIR"
 mkdir -p "$CLAUDE_DIR/skills"
-mkdir -p "$PI_AGENT_DIR"
 mkdir -p "$ZED_CONFIG_DIR"
-
-git submodule update --init --recursive
 
 # gitconfig
 
@@ -117,15 +113,6 @@ install() {
   info "Installed $source -> $target"
 }
 
-for dir in "$ROOT_DIR/config"/*; do
-  if [[ -d "$dir" ]]; then
-    config_name=$(basename "$dir")
-    config_dir="$CONFIG_DIR/$config_name"
-
-    install "$dir" "$config_dir"
-  fi
-done
-
 # Directories
 install "$ROOT_DIR/nvim" "$CONFIG_DIR/nvim"
 install "$ROOT_DIR/zellij" "$CONFIG_DIR/zellij"
@@ -148,12 +135,9 @@ for skill in "$ROOT_DIR/agents/skills"/*; do
     install "$skill" "$CLAUDE_DIR/skills/$(basename "$skill")"
   fi
 done
-install "$ROOT_DIR/pi/AGENTS.md" "$PI_AGENT_DIR/AGENTS.md"
-install "$ROOT_DIR/pi/settings.json" "$PI_AGENT_DIR/settings.json"
 install "$ROOT_DIR/agents/AGENTS.md" "$ZED_CONFIG_DIR/AGENTS.md"
 install "$ROOT_DIR/zed/settings.json" "$ZED_CONFIG_DIR/settings.json"
 install "$ROOT_DIR/zed/keymap.json" "$ZED_CONFIG_DIR/keymap.json"
-
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
   install "$ROOT_DIR/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
