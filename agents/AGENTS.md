@@ -23,33 +23,41 @@ give high-level modules a simple interface that shows only domain concepts.
 Use ASD-STE100 (Simplified Technical English) when you write documentation or
 comments.
 
+Write only what the caller must know to use the item correctly. The name and
+the types tell the rest. Write about these items:
+
+- Behavior that the signature does not show, such as side effects, blocking,
+  or stale data.
+- Conditions that the caller must satisfy before the call.
+- Edge cases that have a specific result.
+- Errors, panics, and safety conditions.
+
 Follow the style of the Rust standard library documentation:
 
-- Start with a one-line summary of what the item does.
-- Then write about the behavior, the inputs, and the result.
-- Use the standard sections where they apply: `# Examples`, `# Errors`,
-  `# Panics`, and `# Safety`.
-- Link to the related types, functions, and external references. Use
-  reference-style links, and put all the link definitions at the end of the
-  doc comment.
+- Start with a one-line summary of what the item does. If the summary tells
+  all that the caller must know, stop there.
+- Then write about the behavior that the caller must note.
+- Use the standard sections where they apply: `# Errors`, `# Panics`, and
+  `# Safety`. Add `# Examples` only when the correct use is not clear from
+  the signature.
+- Link to the types, functions, and external references that you mention.
+  Use reference-style links, and put all the link definitions at the end of
+  the doc comment.
+
+Use comments in the code to tell why the code is as it is: a decision, a
+workaround, or an invariant. Let the code tell what it does.
 
 Start each document, docstring, or comment with the high-level meaning: what
-the code does, why it exists, and how to use it. Do not start with
-implementation details.
-
-Write about implementation details only when they are not obvious or when they
-are complex. Put them in a separate paragraph after the high-level meaning.
+the code does, why it exists, and how to use it. Write about implementation
+details only when they change what the caller sees.
 
 Example:
 
 ```rust
 /// Returns the active [`Session`] for the user.
 ///
-/// Returns `None` if the session has expired.
-///
-/// Sessions stay in the [`SessionCache`] for 5 minutes. After that, this
-/// function reads the session from the database again. For more information
-/// about session expiry, see [RFC 6265].
+/// Returns `None` if the session has expired. The result can be up to
+/// 5 minutes old, because sessions stay in the [`SessionCache`].
 ///
 /// # Errors
 ///
@@ -58,7 +66,6 @@ Example:
 /// [`Session`]: crate::session::Session
 /// [`SessionCache`]: crate::session::SessionCache
 /// [`DbError`]: crate::db::DbError
-/// [RFC 6265]: https://www.rfc-editor.org/rfc/rfc6265
 pub fn active_session(user: UserId) -> Result<Option<Session>, DbError> {
     // ...
 }
