@@ -1,7 +1,19 @@
 {
+  "model": "opus",
+  "outputStyle": "Concise",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "switchModelsOnFlag": false,
-  "model": "opus",
-  "outputStyle": "Concise"
+  "switchModelsOnFlag": false
 }
