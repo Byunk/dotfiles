@@ -1,11 +1,8 @@
 ---
 name: git-add
 description: Stage the changes for a file or task the user names, so the staged snapshot builds on its own, and leave unrelated changes unstaged. Then suggest a commit message without committing.
-context: fork
-agent: general-purpose
 model: opus
 effort: medium
-background: false
 ---
 
 # Selective Git Add
@@ -17,8 +14,7 @@ Keep tool output small: do not print full diffs, patches, or build logs.
 2. Stage the requested changes plus what they depend on (imports, untracked
    files, call sites, build wiring, lock entries), so `HEAD` + index builds
    alone. Stage whole files with `git add`. If a dependency pulls in an
-   unrelated feature, stop before you stage it and report the question in
-   your summary.
+   unrelated feature, ask first.
 3. For mixed files, write the patch to the scratchpad, filter it there, and
    apply it with `git apply --cached --recount`. Keep the existing index and
    working tree intact.
