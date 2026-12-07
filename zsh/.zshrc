@@ -118,6 +118,9 @@ then
   source "$HOME/.localrc"
 fi
 
+# zoxide
+eval "$(zoxide init zsh)"
+
 ### Prompt
 
 autoload -Uz vcs_info
