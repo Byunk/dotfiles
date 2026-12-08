@@ -1,10 +1,10 @@
 {
-  "model": "opus",
-  "outputStyle": "Concise",
   "attribution": {
     "commit": "",
     "pr": ""
   },
+  "model": "opus",
+  "outputStyle": "Concise",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high"
@@ -15,5 +15,6 @@
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "switchModelsOnFlag": false
+  "switchModelsOnFlag": false,
+  "theme": "light"
 }
