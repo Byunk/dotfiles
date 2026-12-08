@@ -8,6 +8,9 @@
         co = checkout
         clear = !git branch | grep -v "master" | grep -v "main" | xargs git branch -D
 
+[pretty]
+        graph = format:%C(blue)%h%C(reset) %C(green)%ar%C(reset) %C(magenta)%an%C(reset)%C(auto)%d%C(reset)%n%s%n
+
 [color]
         diff = auto
         status = auto
