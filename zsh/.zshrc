@@ -159,18 +159,6 @@ zstyle ':vcs_info:git+post-backend:*' hooks git-worktree
 PROMPT='%F{blue}%B%n%b%f%F{8}@%m%f %F{magenta}%B${${vcs_info_msg_0_%/.}:-%~}%b%f %F{green}$vcs_info_msg_1_%f
 %F{green}%B>%b%f '
 
-# Separate each command block with a blank line. Skip it on the first prompt
-# and after `clear`, so the screen never starts with an empty line.
-precmd_block_separator() {
-  [[ -n $_block_separator ]] && print
-  _block_separator=1
-}
-preexec_block_separator() {
-  [[ $1 == clear ]] && unset _block_separator
-}
-precmd_functions+=( precmd_block_separator )
-preexec_functions+=( preexec_block_separator )
-
 # Theo's Custom Greeting Msg
 function init() {
   # Getting the battery info
