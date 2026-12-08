@@ -5,5 +5,5 @@
 local map = vim.keymap.set
 
 -- Meta + left/right to move by word
-map("n", "<Esc>b", "b")
-map("n", "<Esc>f", "w")
+map("n", "<M-b>", "b")
+map("n", "<M-f>", "w")

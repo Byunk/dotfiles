@@ -21,12 +21,10 @@ require("lazy").setup({
 			"LazyVim/LazyVim",
 			import = "lazyvim.plugins",
 			opts = {
-				colorscheme = "tokyonight-moon",
+				colorscheme = "tokyonight-day",
 			},
 		},
 		-- import/override with your plugins
-		{ import = "lazyvim.plugins.extras.coding.copilot" },
-		{ import = "lazyvim.plugins.extras.coding.copilot-chat" },
 		{ import = "plugins" },
 	},
 	defaults = {

@@ -1,15 +1,8 @@
 return {
 	{
 		"folke/tokyonight.nvim",
-		lazy = false,
-		priority = 1000,
-		opts = {
-			transparent = true,
-			style = "moon",
-			styles = {
-				sidebars = "transparent",
-				floats = "transparent",
-			},
-		},
+		opts = { style = "day" },
 	},
+	-- Keep a single colorscheme installed.
+	{ "catppuccin/nvim", name = "catppuccin", enabled = false },
 }
