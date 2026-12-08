@@ -12,6 +12,13 @@ mechanical types such as raw strings, tuples, and boolean flags. Name each
 concept with the standard term that the domain, the language, or the
 references use. Make a new term only when no standard term exists.
 
+Before you add an API or a type, try to improve one that exists. Find the
+general concept that contains the new case, and make the existing item
+represent that concept. For example, a caret is an empty selection, so one
+function that returns the selected range replaces a function that returns
+the caret only when no text is selected. Then the new case needs no new
+branch. Add a new item only when no existing item can contain the case.
+
 Use objects with a functional core. Let each object own its state, and put all
 the state updates of the object in one place. Keep the logic that decides each
 update pure. Make public only the items that callers need, because a small API
@@ -132,3 +139,9 @@ fn expired_session_is_read_from_database() {
     assert_eq!(fixture.active_session(USER), Ok(Some(session("fresh"))));
 }
 ```
+
+## Tools
+
+- Search file contents with `rg` instead of `grep`
+- Find files with `fd` instead of `find`
+
