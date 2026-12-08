@@ -135,11 +135,14 @@ zstyle ':vcs_info:*' check-for-changes true
 
 zstyle ':vcs_info:*' unstagedstr '*'
 zstyle ':vcs_info:*' stagedstr '+'
-zstyle ':vcs_info:git:*' formats '(%b%u%c)'
+# msg_0: path from the repo root, msg_1: branch and status
+zstyle ':vcs_info:git:*' formats '%r/%S' '(%b%u%c)'
 # Only displayed in Git action like rebase, merge, cherry-pick
-zstyle ':vcs_info:git:*' actionformats '[%b | %a%u%c]'
+zstyle ':vcs_info:git:*' actionformats '%r/%S' '[%b | %a%u%c]'
 
-PROMPT='%F{blue}%B%n%b%f%F{8}@%m%f %F{magenta}%B%~%b%f %F{green}$vcs_info_msg_0_%f
+# Inside a repo, start the path at the repo name. %S is "." at the repo root,
+# so remove the trailing "/.". Outside a repo, show the full path.
+PROMPT='%F{blue}%B%n%b%f%F{8}@%m%f %F{magenta}%B${${vcs_info_msg_0_%/.}:-%~}%b%f %F{green}$vcs_info_msg_1_%f
 %F{green}%B>%b%f '
 
 # Separate each command block with a blank line. Skip it on the first prompt
