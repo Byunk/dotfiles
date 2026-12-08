@@ -140,6 +140,16 @@ zstyle ':vcs_info:git:*' formats '%r/%S' '(%b%u%c)'
 # Only displayed in Git action like rebase, merge, cherry-pick
 zstyle ':vcs_info:git:*' actionformats '%r/%S' '[%b | %a%u%c]'
 
+# In a linked worktree, show "repo:worktree" as the repo name.
+zstyle ':vcs_info:git+post-backend:*' hooks git-worktree
++vi-git-worktree() {
+  local -a dirs
+  dirs=( ${(f)"$(git rev-parse --path-format=absolute --git-dir --git-common-dir)"} )
+  # The git dir and the common dir are the same only in the main worktree.
+  [[ ${dirs[1]} == ${dirs[2]} ]] && return
+  hook_com[base-name]="${dirs[2]:h:t}:${hook_com[base-name]}"
+}
+
 # Inside a repo, start the path at the repo name. %S is "." at the repo root,
 # so remove the trailing "/.". Outside a repo, show the full path.
 PROMPT='%F{blue}%B%n%b%f%F{8}@%m%f %F{magenta}%B${${vcs_info_msg_0_%/.}:-%~}%b%f %F{green}$vcs_info_msg_1_%f
