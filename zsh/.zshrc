@@ -147,7 +147,11 @@ zstyle ':vcs_info:git+post-backend:*' hooks git-worktree
   dirs=( ${(f)"$(git rev-parse --path-format=absolute --git-dir --git-common-dir)"} )
   # The git dir and the common dir are the same only in the main worktree.
   [[ ${dirs[1]} == ${dirs[2]} ]] && return
-  hook_com[base-name]="${dirs[2]:h:t}:${hook_com[base-name]}"
+  local repo=${dirs[2]:h:t} name=${hook_com[base]:t}
+  # Some tools check out a worktree at <name>/<repo>, so the checkout folder
+  # has the repo name. Then the worktree name is the parent folder.
+  [[ $name == $repo ]] && name=${hook_com[base]:h:t}
+  hook_com[base-name]="$repo:$name"
 }
 
 # Inside a repo, start the path at the repo name. %S is "." at the repo root,
